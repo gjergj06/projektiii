@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>IKONS Group – Zyrat</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#f5f6fa;--sur:#fff;--brd:#e2e4ec;--brd2:#d0d3df;
+  --acc:#3a5bd9;--acc2:#6c3aed;--acc-light:#eef1fd;
+  --txt:#1a1a2e;--muted:#6b7080;--danger:#e03131;
+  --sh:0 2px 12px rgba(58,91,217,.07);--sh2:0 8px 32px rgba(58,91,217,.13);
+}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--txt);min-height:100vh}
+
+/* LOGIN */
+#login{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(ellipse at 60% 30%,#dde4ff 0%,var(--bg) 70%)}
+#login.hidden{display:none}
+.lbox{width:360px;background:var(--sur);border:1px solid var(--brd);border-radius:20px;
+  padding:48px 40px 40px;text-align:center;box-shadow:var(--sh2)}
+.llogo{font-size:32px;font-weight:700;letter-spacing:6px;
+  background:linear-gradient(135deg,var(--acc),var(--acc2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:6px}
+.lsub{font-size:11px;color:var(--muted);letter-spacing:3px;text-transform:uppercase;margin-bottom:36px}
+.lbox input{width:100%;padding:13px 16px;background:var(--bg);border:1.5px solid var(--brd);
+  border-radius:10px;color:var(--txt);font-size:14px;font-family:inherit;
+  margin-bottom:10px;outline:none;transition:border-color .2s,box-shadow .2s}
+.lbox input:focus{border-color:var(--acc);box-shadow:0 0 0 3px rgba(58,91,217,.1)}
+.lbox input::placeholder{color:var(--muted)}
+.lbox button{width:100%;padding:14px;margin-top:8px;
+  background:linear-gradient(135deg,var(--acc),var(--acc2));
+  border:none;border-radius:10px;color:#fff;font-size:15px;font-weight:600;
+  font-family:inherit;cursor:pointer;box-shadow:0 4px 14px rgba(58,91,217,.3)}
+.lbox button:hover{opacity:.9}
+.lerr{display:none;margin-top:14px;font-size:13px;color:var(--danger);
+  background:#fff0f0;border:1px solid #ffd0d0;border-radius:8px;padding:8px 12px}
+
+/* APP */
+#app{min-height:100vh}
+.hdr{display:flex;align-items:center;justify-content:space-between;
+  padding:16px 40px;border-bottom:1px solid var(--brd);background:var(--sur);
+  position:sticky;top:0;z-index:100;box-shadow:0 1px 6px rgba(0,0,0,.05)}
+.hlogo{font-size:18px;font-weight:700;letter-spacing:4px;
+  background:linear-gradient(135deg,var(--acc),var(--acc2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hsubtitle{font-size:11px;color:var(--muted);letter-spacing:2px;text-transform:uppercase;margin-top:2px}
+.bout{padding:7px 16px;background:transparent;border:1.5px solid var(--brd2);
+  border-radius:8px;color:var(--muted);font-size:12px;font-family:inherit;cursor:pointer;transition:all .2s;font-weight:500}
+.bout:hover{border-color:var(--danger);color:var(--danger);background:#fff5f5}
+
+.main{max-width:1240px;margin:0 auto;padding:36px 28px}
+.slbl{font-size:10px;color:var(--muted);letter-spacing:2.5px;text-transform:uppercase;margin-bottom:14px;font-weight:600}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:32px}
+.pill{padding:9px 20px;border-radius:50px;border:1.5px solid var(--brd);
+  background:var(--sur);color:var(--muted);font-size:13px;font-family:inherit;
+  cursor:pointer;transition:all .2s;display:flex;align-items:center;gap:8px;
+  box-shadow:var(--sh);font-weight:500}
+.pill:hover{border-color:var(--acc);color:var(--acc);background:var(--acc-light)}
+.pill.on{background:linear-gradient(135deg,var(--acc),var(--acc2));
+  border-color:transparent;color:#fff;font-weight:600;box-shadow:0 4px 14px rgba(58,91,217,.25)}
+
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:32px}
+@media(max-width:800px){.grid{grid-template-columns:1fr}}
+
+.card{background:var(--sur);border:1px solid var(--brd);border-radius:18px;padding:28px;box-shadow:var(--sh)}
+.cname{font-size:22px;font-weight:700;margin-bottom:4px}
+.cloc{font-size:13px;color:var(--acc);margin-bottom:24px;font-weight:500}
+.row{display:flex;align-items:flex-start;gap:14px;padding:13px 0;border-bottom:1px solid var(--brd)}
+.row:last-child{border:none;padding-bottom:0}
+.rico{width:38px;height:38px;background:var(--acc-light);border:1px solid #c8d2f8;
+  border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.rlbl{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:3px;font-weight:600}
+.rval{font-size:14px;color:var(--txt);line-height:1.5}
+.rval a{color:var(--acc);text-decoration:none;font-weight:500}
+.rval a:hover{text-decoration:underline}
+.socs{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+.soc{padding:5px 13px;background:var(--bg);border:1.5px solid var(--brd);
+  border-radius:6px;font-size:11px;color:var(--muted);text-decoration:none;transition:all .2s;font-weight:500}
+.soc:hover{border-color:var(--acc);color:var(--acc);background:var(--acc-light)}
+
+/* MAP CARD */
+.mcard{background:var(--sur);border:1px solid var(--brd);border-radius:18px;overflow:hidden;box-shadow:var(--sh)}
+.mhdr{padding:16px 20px;border-bottom:1px solid var(--brd);font-size:12px;
+  color:var(--muted);letter-spacing:1.5px;text-transform:uppercase;font-weight:600;
+  display:flex;align-items:center;justify-content:space-between}
+.mhdr a{font-size:11px;color:var(--acc);text-decoration:none;font-weight:600;
+  padding:4px 10px;background:var(--acc-light);border-radius:6px;letter-spacing:0}
+.mhdr a:hover{text-decoration:underline}
+#map-canvas{width:100%;height:420px;display:block;background:#dce8f5;cursor:grab}
+#map-canvas:active{cursor:grabbing}
+
+/* MINI CARDS */
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.mini{background:var(--sur);border:1.5px solid var(--brd);border-radius:14px;
+  padding:18px 20px;cursor:pointer;transition:all .2s;box-shadow:var(--sh)}
+.mini:hover{border-color:var(--acc);box-shadow:var(--sh2);transform:translateY(-1px)}
+.mini.on{border-color:var(--acc);background:var(--acc-light)}
+.mname{font-size:13px;font-weight:700;margin-bottom:3px}
+.mcity{font-size:11px;color:var(--muted);margin-bottom:6px;font-weight:500}
+.memail{font-size:11px;color:var(--acc);font-weight:500}
+.mphone{font-size:11px;color:#2d8c5e;font-weight:500;margin-top:2px}
+</style>
+</head>
+<body>
+
+<div id="login">
+  <div class="lbox">
+    <div class="llogo">IKONS</div>
+    <div class="lsub">Company Directory</div>
+    <input id="u" type="text" placeholder="Username" autocomplete="username"/>
+    <input id="p" type="password" placeholder="Password" autocomplete="current-password"
+           onkeydown="if(event.key==='Enter')doLogin()"/>
+    <button onclick="doLogin()">Hyr →</button>
+    <div class="lerr" id="err">⚠ Username ose password i gabuar</div>
+  </div>
+</div>
+
+<div id="app">
+  <div id="loading-bar" style="display:none;position:fixed;top:0;left:0;right:0;height:3px;z-index:9998;
+    background:linear-gradient(90deg,var(--acc),var(--acc2));animation:ldbar 1s infinite alternate"></div>
+  <style>@keyframes ldbar{from{opacity:.4}to{opacity:1}}</style>
+  <div class="hdr">
+    <div><div class="hlogo">IKONS</div><div class="hsubtitle">Group Directory</div></div>
+    <div style="display:flex;align-items:center;gap:10px">
+      <span id="cache-badge" style="font-size:11px;color:var(--muted);background:var(--bg);
+        border:1px solid var(--brd);border-radius:6px;padding:4px 10px;font-weight:500"></span>
+      <button class="bout" onclick="doRefresh()" title="Rifresko të dhënat dhe fshi cache-in">↺ Rifresko</button>
+      <button class="bout" onclick="doLogout()">↩ Dil</button>
+    </div>
+  </div>
+  <div class="main">
+    <div class="slbl">Zgjidh Shtetin</div>
+    <div class="pills" id="pills"></div>
+    <div class="grid">
+      <div class="card" id="detail"></div>
+      <div class="mcard">
+        <div class="mhdr">
+          <span id="mhdr-txt">📍 Harta</span>
+          <a id="gmaps-link" href="#" target="_blank">Hap në Google Maps ↗</a>
+        </div>
+        <canvas id="map-canvas"></canvas>
+      </div>
+    </div>
+    <div class="slbl" style="margin-bottom:14px">Të gjitha zyrat</div>
+    <div class="mgrid" id="minis"></div>
+  </div>
+</div>
+
+<script>
+/* ══════════════════════════════════════════════
+   SECURITY CONFIG — kredencialet si SHA-256 hash
+   ══════════════════════════════════════════════ */
+var AUTH = {
+  userHash: '745a97e381dda7cd96c33018df2e560529ed426ca68085c2f3198724ed8a099d',
+  passHash: '45716cae34376a6b9eb68513680b37a7b6fdcee5f1dd63d6f74b52e64d658611',
+  maxAttempts: 3,
+  lockoutMs: 15 * 60 * 1000,
+  sessionMs: 8 * 60 * 60 * 1000,
+  loginDelayMs: 800
+};
+var SEC_KEY  = 'ikons_sec';
+var SESS_KEY = 'ikons_sess';
+var CACHE_KEY = 'ikons_companies_cache';
+var CACHE_TTL = 60 * 60 * 1000; // 1 orë në ms
+
+// Burimi i të dhënave (zëvendëso me fetch() të vërtetë nëse ke API)
+var COMPANIES_SOURCE = [
+  {name:'IKONS SEE',country:'Albania',city:'Tirana',flag:'🇦🇱',
+   address:'Str. Gramoz Pashko, Tirana',email:'info@ikons-see.com',
+   phone:'+355 6970 34 787',website:'https://ikons-see.com',
+   lat:41.3275,lon:19.8187,
+   socials:{linkedin:'https://www.linkedin.com/company/ikons-see/',
+     instagram:'https://www.instagram.com/lifeatikons/',
+     facebook:'https://www.facebook.com/ikonssee'}},
+  {name:'IKONS Iberica',country:'Spain',city:'Valencia',flag:'🇪🇸',
+   address:'C/ Micer Mascó 42, despacho 14, 46010 Valencia',email:'lroger@ikonsiberica.com',
+   phone:'+34 644 44 55 28',website:'https://www.ikonsglobal.com',lat:39.4699,lon:-0.3763},
+  {name:'IKONS Italia',country:'Italy',city:'Napoli',flag:'🇮🇹',
+   address:'Via Santa Lucia 20, 80132 Napoli',email:'info@ikonsgroup.it',
+   website:'https://ikonsgroup.it',vat:'10329101215',sdi:'M5UXCR1',
+   lat:40.8358,lon:14.2488,
+   socials:{linkedin:'https://www.linkedin.com/company/ikons-italia/',
+     instagram:'https://www.instagram.com/ikons_italia',
+     facebook:'https://www.facebook.com/profile.php?id=61553277364384'}},
+  {name:'IKONS Netherlands',country:'Netherlands',city:'Nijmegen',flag:'🇳🇱',
+   address:'Molenveldlaan 106, 6523 RL Nijmegen',email:'mdulos@ikonsnetherlands.nl',
+   website:'https://www.ikonsglobal.com',lat:51.8126,lon:5.8372},
+  {name:'IKONS Europe',country:'Hungary',city:'Budapest',flag:'🇭🇺',
+   address:'Váci út 45, Budapest',email:'nnemeth@ikonseurope.com',
+   website:'https://www.ikonsglobal.com',lat:47.4979,lon:19.0402},
+  {name:'IKONS Global',country:'United Kingdom',city:'London',flag:'🇬🇧',
+   address:'27 Clements Lane, London EC4N 7AE',email:'ekozeli@ikonsglobal.com',
+   phone:'+44 (0) 203 854 0500',website:'https://www.ikonsglobal.com',lat:51.5127,lon:-0.0894},
+  {name:'IKONS Serbia',country:'Serbia',city:'Belgrade',flag:'🇷🇸',
+   address:'Bulevar Kralja Aleksandra 18, 11000 Belgrade',email:'ncerovic@ikons-see.com',
+   phone:'+381 65 8005 805',website:'https://www.ikonsglobal.com',lat:44.8178,lon:20.4568}
+];
+
+var companies = []; // mbushet dinamikisht
+
+/* ── Cache helpers ── */
+function cacheGet() {
+  try {
+    var raw = localStorage.getItem(CACHE_KEY);
+    if (!raw) return null;
+    var obj = JSON.parse(raw);
+    if (Date.now() - obj.ts > CACHE_TTL) { localStorage.removeItem(CACHE_KEY); return null; }
+    return obj.data;
+  } catch(e) { return null; }
+}
+function cacheSet(data) {
+  try { localStorage.setItem(CACHE_KEY, JSON.stringify({ts: Date.now(), data: data})); } catch(e){}
+}
+function cacheClear() { localStorage.removeItem(CACHE_KEY); }
+function cacheAge() {
+  try {
+    var raw = localStorage.getItem(CACHE_KEY);
+    if (!raw) return null;
+    var obj = JSON.parse(raw);
+    return Math.round((Date.now() - obj.ts) / 1000);
+  } catch(e) { return null; }
+}
+
+/* ── Dynamic fetch nga companies.json ── */
+function fetchCompanies() {
+  return fetch('companies.json').then(function(r){ return r.json(); }).catch(function(){ return COMPANIES_SOURCE; });
+}
+
+/* ── Load me cache ── */
+function loadCompanies(forceRefresh, callback) {
+  if (!forceRefresh) {
+    var cached = cacheGet();
+    if (cached) {
+      companies = cached;
+      updateCacheBadge();
+      callback();
+      return;
+    }
+  }
+  showLoading(true);
+  fetchCompanies().then(function(data) {
+    companies = data;
+    cacheSet(data);
+    showLoading(false);
+    updateCacheBadge();
+    callback();
+  });
+}
+
+function showLoading(on) {
+  var el = document.getElementById('loading-bar');
+  if (el) el.style.display = on ? 'block' : 'none';
+}
+
+function updateCacheBadge() {
+  var age = cacheAge();
+  var el = document.getElementById('cache-badge');
+  if (!el) return;
+  if (age !== null) {
+    var min = Math.floor(age/60), sec = age%60;
+    el.textContent = '🗄 Cache: ' + (min > 0 ? min+'m ' : '') + sec + 's më parë';
+    el.title = 'Të dhënat janë ruajtur në cache. Skadon pas 1 ore.';
+  } else {
+    el.textContent = '🔄 Të dhëna të reja';
+  }
+}
+
+/* ── Simple canvas map of Europe ── */
+var canvas, ctx, W, H;
+// Map geographic bounds shown
+var MAP_W1=[-12,72], MAP_H1=[34,60]; // lon range, lat range
+// Pan/zoom state
+var camLon, camLat, zoom=1;
+var drag=false, dragX, dragY, dragLon, dragLat;
+
+function lonToX(lon){return ((lon-MAP_W1[0])/(MAP_W1[1]-MAP_W1[0]))*W;}
+function latToY(lat){return ((MAP_H1[1]-lat)/(MAP_H1[1]-MAP_H1[0]))*H;}
+
+/* Very simplified country outlines as arrays of [lon,lat] polygons */
+/* We'll draw a stylised static SVG-like canvas map of Europe */
+
+var SEA_COLOR   = '#c8dff5';
+var LAND_COLOR  = '#e8eedc';
+var BORDER_COLOR= '#b0bca0';
+var GRID_COLOR  = '#cce0f0';
+var PIN_COLOR   = '#3a5bd9';
+var PIN_RING    = '#fff';
+var LABEL_COLOR = '#1a1a2e';
+
+// Simplified country polygons [lon, lat] — enough to show Europe shape
+var countries = [
+  // Portugal
+  [[[-9.5,42],[-6.2,42],[-6.8,37.1],[-9.4,37],[-9.5,42]]],
+  // Spain
+  [[[-9.3,43.9],[-1.8,43.4],[3.3,42.4],[3.1,40],[1.2,38.9],[-0.4,37.2],[-2,36.7],[-5.6,36],[
+    -6.4,37.3],[-7.5,37],[-7,38.2],[-9,39.7],[-8.9,42],[-9.3,43.9]]],
+  // France
+  [[[-1.8,43.4],[3.3,42.4],[7.6,43.7],[7.1,44],[6.8,45.1],[10.5,46.6],
+    [8,47.6],[7.6,48.6],[8,49],[6.4,49.5],[2.5,51],[2.1,51.1],
+    [-2,48.4],[-4.8,48.5],[-4.8,47],[-1.2,46.5],[-2,43.5],[-1.8,43.4]]],
+  // UK (simplified)
+  [[[-5.7,50],[-3,50.4],[-0.1,51.2],[0.6,51.8],[1,52.5],[0.1,53.4],
+    [-0.1,54.6],[-2.9,56],[-4,57.7],[-5.1,58.6],[-7,57.3],[-5.2,55.4],
+    [-3.5,54],[-3.2,52.5],[-4.2,51.5],[-5.7,50]]],
+  // Ireland
+  [[[-10,51.5],[-6,51.5],[-6,53.3],[-6.4,55.3],[-10,54.6],[-10,51.5]]],
+  // Netherlands+Belgium+Luxembourg
+  [[[ 3.4,51.3],[6.9,53.4],[7.2,52],[7.1,50.5],[6.2,49.5],[5.8,49.5],[5.1,49.6],[2.6,50.8],[2.6,51.3],[3.4,51.3]]],
+  // Germany
+  [[[7.1,47.6],[8,47.6],[13.3,47.5],[15.1,48.9],[18.8,49.4],[15.3,51.1],
+    [15,51.6],[13.2,52.1],[14.1,53.8],[13.4,54.9],[10,55.1],[9.9,54.5],
+    [8.6,54.8],[7.9,54.5],[7.1,53.3],[6.9,51.8],[6.9,50.4],[6.4,49.5],
+    [7.1,47.6]]],
+  // Switzerland+Austria
+  [[[6,46],[8,47.6],[13.3,47.5],[17.2,48],[18.8,48.3],[16.9,47.7],[15.6,47.1],[13.7,46.5],[12.2,47.1],[10.4,46.9],[9.6,47.5],[8,47.8],[7.6,47.6],[7.1,47.6],[6.9,46.4],[6,46]]],
+  // Italy
+  [[[7,44],[10.5,46.6],[13.7,46.5],[15,45.8],[13.6,44.5],[13.9,44],[15.5,41.9],[16.2,41.5],[18,40.1],[16.5,38],[15.6,38],[15.8,37.9],[15.2,37.5],[15,37.1],[13.5,37.6],[12.5,37.8],[11.2,38.1],[10,40.7],[9.7,40.1],[9.2,39.2],[9.1,38.5],[8.7,38.9],[8.4,39.2],[7.8,38.5],[7.5,40.1],[7.5,41],[8,42],[8.8,43.3],[7,44]]],
+  // Sardinia
+  [[[8.2,38.9],[9.6,38.9],[9.5,40.8],[8.8,41.2],[8.2,40.5],[8.2,38.9]]],
+  // Sicily
+  [[[12.3,37.9],[15.7,37.9],[15.7,38.2],[14.5,38.3],[12.3,37.9]]],
+  // Denmark
+  [[[8.1,55],[10,57.7],[12.7,56],[12.7,55.2],[10.5,54.8],[9.3,54.9],[8.1,55]]],
+  // Sweden
+  [[[11.2,55.4],[12.7,56],[18.2,59.5],[18.5,60.5],[14,63],[14,66],[17,68.5],[20,70],[29,69],[28,65],[26,63],[25,60],[28.5,57],[23.3,54.6],[20,55.5],[15,56],[12.6,56],[11.2,55.4]]],
+  // Norway
+  [[[-0,51],[5.5,58],[5,62],[6,63],[14,65],[16,68],[18,70],[28,71],[30,70],[29,69],[20,70],[17,68.5],[14,66],[14,63],[17,60],[14.5,59],[11.9,57.9],[11.2,55.4],[8.1,55],[4.5,56],[2,57.5],[1,57],[0,51]]],
+  // Finland
+  [[[20,55.5],[23.3,54.6],[28.5,57],[29,65],[27,70],[25,70],[20,69],[19,68],[18.5,60.5],[18.2,59.5],[20,55.5]]],
+  // Poland
+  [[[14.1,53.8],[18.5,54.5],[22.8,54.4],[23.5,52],[24.1,50.4],[22.5,49],[18.8,49.4],[15.3,51.1],[14.1,53.8]]],
+  // Czech+Slovakia
+  [[[12.5,50.4],[15.3,51.1],[18.8,49.4],[22.5,49],[17.2,47.8],[16.9,47.7],[15.6,47.1],[13.5,47.5],[12.5,50.4]]],
+  // Hungary
+  [[[16.9,47.7],[22.5,48.3],[22.9,47.9],[22.1,45.7],[18.9,45.9],[16.6,46.5],[16.9,47.7]]],
+  // Romania
+  [[[22.9,47.9],[29.7,45.5],[29.9,45.3],[28.2,45.5],[29.6,44.7],[28.5,43.7],[27,44],[25.5,43.7],[22.5,44.5],[22.1,45.7],[22.9,47.9]]],
+  // Serbia/Balkans
+  [[[16.9,46.5],[22.1,45.7],[22.5,44.5],[22.4,41.9],[20.8,40.9],[19.5,41],[18.5,42.6],[16.3,43.6],[16.2,44.5],[14.8,45.2],[14,46],[16.9,46.5]]],
+  // Greece
+  [[[19.4,41.9],[22.4,41.9],[26.3,41.5],[26,40.9],[23.4,40.6],[20.9,39.1],[21.5,38.2],[23.1,37.9],[22.5,37.1],[21.1,37.4],[20.4,37],[21.3,38.3],[20.3,39],[20,39.9],[19.4,40.3],[19.4,41.9]]],
+  // Bulgaria
+  [[[22.4,41.9],[27.5,42.2],[28.2,43.7],[25.5,43.7],[22.5,44.5],[22.4,41.9]]],
+  // Croatia/Slovenia
+  [[[13.7,45.5],[16.1,46.5],[15.8,45.8],[16.5,45.2],[17.6,45.8],[18.4,45.9],[18.3,43.5],[16.3,43.6],[13.7,43.5],[13.7,45.5]]],
+  // Baltic states (simple)
+  [[[21,54.4],[27,56.9],[27.8,59.5],[22.8,59.5],[21.9,57.4],[21,54.4]]],
+  // Belarus+Ukraine
+  [[[23.5,52],[32,52],[36.6,50.2],[37.4,47.2],[33.5,46],[29.9,45.3],[29.7,45.5],[22.9,47.9],[22.5,48.3],[18.8,49.4],[22.5,49],[24.1,50.4],[23.5,52]]],
+  // Albania (small)
+  [[[19.5,42],[20.8,42],[21.1,40.9],[19.9,40.2],[19.5,42]]]
+];
+
+function initCanvas() {
+  canvas = document.getElementById('map-canvas');
+  W = canvas.offsetWidth;
+  H = canvas.offsetHeight;
+  canvas.width = W;
+  canvas.height = H;
+  ctx = canvas.getContext('2d');
+
+  canvas.addEventListener('mousedown', function(e){
+    drag=true;
+    dragX=e.clientX; dragY=e.clientY;
+    dragLon=camLon; dragLat=camLat;
+  });
+  canvas.addEventListener('mousemove', function(e){
+    if(!drag) return;
+    var dx = e.clientX-dragX, dy=e.clientY-dragY;
+    var lonRange = (MAP_W1[1]-MAP_W1[0])/zoom;
+    var latRange = (MAP_H1[1]-MAP_H1[0])/zoom;
+    camLon = dragLon - dx/W*lonRange;
+    camLat = dragLat + dy/H*latRange;
+    drawMap();
+  });
+  canvas.addEventListener('mouseup', function(){drag=false;});
+  canvas.addEventListener('mouseleave', function(){drag=false;});
+  canvas.addEventListener('wheel', function(e){
+    e.preventDefault();
+    zoom *= e.deltaY < 0 ? 1.2 : 0.83;
+    zoom = Math.max(0.5, Math.min(12, zoom));
+    drawMap();
+  }, {passive:false});
+
+  // Touch support
+  var t0;
+  canvas.addEventListener('touchstart', function(e){
+    if(e.touches.length===1){drag=true;t0=e.touches[0];dragLon=camLon;dragLat=camLat;dragX=t0.clientX;dragY=t0.clientY;}
+  });
+  canvas.addEventListener('touchmove', function(e){
+    e.preventDefault();
+    if(!drag||e.touches.length!==1) return;
+    var t=e.touches[0];
+    var dx=t.clientX-dragX, dy=t.clientY-dragY;
+    var lonRange=(MAP_W1[1]-MAP_W1[0])/zoom;
+    var latRange=(MAP_H1[1]-MAP_H1[0])/zoom;
+    camLon=dragLon-dx/W*lonRange;
+    camLat=dragLat+dy/H*latRange;
+    drawMap();
+  },{passive:false});
+  canvas.addEventListener('touchend', function(){drag=false;});
+}
+
+function xFrom(lon){
+  var lonRange=(MAP_W1[1]-MAP_W1[0])/zoom;
+  var minLon=camLon-lonRange/2;
+  return (lon-minLon)/lonRange*W;
+}
+function yFrom(lat){
+  var latRange=(MAP_H1[1]-MAP_H1[0])/zoom;
+  var maxLat=camLat+latRange/2;
+  return (maxLat-lat)/latRange*H;
+}
+
+function drawMap() {
+  if(!ctx) return;
+  ctx.clearRect(0,0,W,H);
+
+  // Sea background
+  ctx.fillStyle = SEA_COLOR;
+  ctx.fillRect(0,0,W,H);
+
+  // Grid lines
+  ctx.strokeStyle = GRID_COLOR;
+  ctx.lineWidth = 0.5;
+  var lonRange=(MAP_W1[1]-MAP_W1[0])/zoom;
+  var latRange=(MAP_H1[1]-MAP_H1[0])/zoom;
+  var minLon=camLon-lonRange/2, maxLon=camLon+lonRange/2;
+  var minLat=camLat-latRange/2, maxLat=camLat+latRange/2;
+  for(var gl=Math.floor(minLon);gl<=maxLon;gl+=5){
+    var gx=xFrom(gl);
+    ctx.beginPath();ctx.moveTo(gx,0);ctx.lineTo(gx,H);ctx.stroke();
+  }
+  for(var glt=Math.floor(minLat);glt<=maxLat;glt+=5){
+    var gy=yFrom(glt);
+    ctx.beginPath();ctx.moveTo(0,gy);ctx.lineTo(W,gy);ctx.stroke();
+  }
+
+  // Countries
+  countries.forEach(function(polys){
+    polys.forEach(function(pts){
+      ctx.beginPath();
+      pts.forEach(function(p,i){
+        var x=xFrom(p[0]), y=yFrom(p[1]);
+        if(i===0) ctx.moveTo(x,y); else ctx.lineTo(x,y);
+      });
+      ctx.closePath();
+      ctx.fillStyle = LAND_COLOR;
+      ctx.fill();
+      ctx.strokeStyle = BORDER_COLOR;
+      ctx.lineWidth = 0.8;
+      ctx.stroke();
+    });
+  });
+
+  // Draw all company pins (small)
+  companies.forEach(function(c, i){
+    if(i === sel) return; // draw selected last
+    var px=xFrom(c.lon), py=yFrom(c.lat);
+    ctx.beginPath();
+    ctx.arc(px,py,5,0,Math.PI*2);
+    ctx.fillStyle='rgba(58,91,217,0.4)';
+    ctx.fill();
+    ctx.strokeStyle='#fff';ctx.lineWidth=1.5;ctx.stroke();
+  });
+
+  // Draw selected pin (large + label)
+  var c = companies[sel];
+  var px=xFrom(c.lon), py=yFrom(c.lat);
+
+  // Glow
+  ctx.beginPath();
+  ctx.arc(px,py,16,0,Math.PI*2);
+  ctx.fillStyle='rgba(58,91,217,0.15)';
+  ctx.fill();
+
+  // Pin circle
+  ctx.beginPath();
+  ctx.arc(px,py,9,0,Math.PI*2);
+  ctx.fillStyle=PIN_COLOR;
+  ctx.fill();
+  ctx.strokeStyle=PIN_RING;
+  ctx.lineWidth=3;
+  ctx.stroke();
+
+  // Label bubble
+  var label = c.flag+' '+c.city;
+  ctx.font='bold 12px Inter,sans-serif';
+  var tw = ctx.measureText(label).width;
+  var bx=px+14, by=py-14, bw=tw+14, bh=22, br=6;
+  // Keep bubble in bounds
+  if(bx+bw > W-8) bx = px-bw-14;
+  if(by-bh < 4) by = py+20;
+
+  // Bubble bg
+  ctx.beginPath();
+  ctx.roundRect(bx,by-bh+4,bw,bh,br);
+  ctx.fillStyle='rgba(255,255,255,0.95)';
+  ctx.fill();
+  ctx.strokeStyle='rgba(58,91,217,0.3)';
+  ctx.lineWidth=1;
+  ctx.stroke();
+
+  // Bubble text
+  ctx.fillStyle=LABEL_COLOR;
+  ctx.fillText(label, bx+7, by);
+
+  // Address below
+  ctx.font='11px Inter,sans-serif';
+  ctx.fillStyle='#6b7080';
+  var addr = c.address.length > 30 ? c.address.substring(0,28)+'…' : c.address;
+  var aw = ctx.measureText(addr).width;
+  var ax=bx, ay=by+14;
+  if(ax+aw > W-8) ax=W-aw-8;
+  ctx.fillText(addr, ax, ay);
+}
+
+function focusOn(c) {
+  camLon = c.lon;
+  camLat = c.lat;
+  zoom = 6;
+  drawMap();
+}
+
+var sel = 0;
+
+/* ── SHA-256 via WebCrypto ── */
+async function sha256(msg) {
+  var buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(msg));
+  return Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');
+}
+
+/* ── Lockout helpers ── */
+function getLockout() {
+  try { return JSON.parse(localStorage.getItem(SEC_KEY)) || {attempts:0,lockedUntil:0}; }
+  catch(e) { return {attempts:0,lockedUntil:0}; }
+}
+function saveLockout(obj) {
+  try { localStorage.setItem(SEC_KEY, JSON.stringify(obj)); } catch(e){}
+}
+function isLocked() {
+  var s = getLockout();
+  return s.lockedUntil && Date.now() < s.lockedUntil;
+}
+function lockRemaining() {
+  var s = getLockout();
+  var rem = Math.ceil((s.lockedUntil - Date.now()) / 1000);
+  return rem > 0 ? rem : 0;
+}
+
+/* ── Session helpers ── */
+function makeToken() {
+  var arr = new Uint8Array(32);
+  crypto.getRandomValues(arr);
+  return Array.from(arr).map(b=>b.toString(16).padStart(2,'0')).join('');
+}
+function sessGet() {
+  try { return JSON.parse(sessionStorage.getItem(SESS_KEY)); } catch(e) { return null; }
+}
+function sessSet() {
+  var s = {token: makeToken(), exp: Date.now() + AUTH.sessionMs, ua: navigator.userAgent};
+  sessionStorage.setItem(SESS_KEY, JSON.stringify(s));
+  return s;
+}
+function sessValid() {
+  var s = sessGet();
+  if (!s || !s.token || !s.exp) return false;
+  if (Date.now() > s.exp) { sessionStorage.removeItem(SESS_KEY); return false; }
+  if (s.ua !== navigator.userAgent) { sessionStorage.removeItem(SESS_KEY); return false; }
+  return true;
+}
+function sessDestroy() { sessionStorage.removeItem(SESS_KEY); }
+
+/* ── Login ── */
+function showErr(msg) {
+  var el = document.getElementById('err');
+  el.textContent = msg;
+  el.style.display = 'block';
+}
+function setLoginBusy(on) {
+  var btn = document.querySelector('.lbox button');
+  btn.disabled = on;
+  btn.textContent = on ? '…' : 'Hyr →';
+}
+
+function doLogin() {
+  if (isLocked()) {
+    showErr('⛔ Shumë përpjekje. Pritu ' + lockRemaining() + 's.');
+    return;
+  }
+  var u = document.getElementById('u').value.trim();
+  var p = document.getElementById('p').value;
+  if (!u || !p) { showErr('⚠ Plotëso të dyja fushat.'); return; }
+
+  setLoginBusy(true);
+  // Vonesë kundër brute-force
+  setTimeout(async function() {
+    var uHash = await sha256(u);
+    var pHash = await sha256(p);
+    var ok = (uHash === AUTH.userHash && pHash === AUTH.passHash);
+    var sec = getLockout();
+
+    if (ok) {
+      saveLockout({attempts:0, lockedUntil:0});
+      sessSet();
+      startSessionWatch();
+      show(false);
+    } else {
+      sec.attempts = (sec.attempts || 0) + 1;
+      var left = AUTH.maxAttempts - sec.attempts;
+      if (sec.attempts >= AUTH.maxAttempts) {
+        sec.lockedUntil = Date.now() + AUTH.lockoutMs;
+        saveLockout(sec);
+        showErr('⛔ Llogaria u bllokua për 15 minuta.');
+        startLockoutTimer();
+      } else {
+        saveLockout(sec);
+        showErr('⚠ Kredenciale të gabuara. ' + left + ' përpjekje të mbetura.');
+      }
+      setLoginBusy(false);
+    }
+  }, AUTH.loginDelayMs);
+}
+
+/* ── Lockout countdown ── */
+function startLockoutTimer() {
+  var iv = setInterval(function() {
+    var rem = lockRemaining();
+    if (rem <= 0) {
+      clearInterval(iv);
+      var el = document.getElementById('err');
+      el.style.display = 'none';
+      setLoginBusy(false);
+    } else {
+      showErr('⛔ Llogaria u bllokua. Pritu ' + rem + 's.');
+    }
+  }, 1000);
+}
+
+/* ── Session watchdog — kontrollon çdo 60s ── */
+var _sessWatch;
+function startSessionWatch() {
+  clearInterval(_sessWatch);
+  _sessWatch = setInterval(function() {
+    if (!sessValid()) {
+      clearInterval(_sessWatch);
+      alert('Sesioni skadoi. Do të ridrejtohesh në login.');
+      doLogout();
+    }
+  }, 60 * 1000);
+}
+
+function doLogout() {
+  clearInterval(_sessWatch);
+  sessDestroy();
+  cacheClear();
+  location.reload();
+}
+
+function doRefresh(){
+  cacheClear();
+  loadCompanies(true, function(){
+    sel = 0;
+    render();
+    if(ctx) focusOn(companies[sel]);
+  });
+}
+
+function show(forceRefresh){
+  document.getElementById('login').classList.add('hidden');
+  loadCompanies(forceRefresh || false, function(){
+    render();
+    setTimeout(function(){
+      initCanvas();
+      camLon=(MAP_W1[0]+MAP_W1[1])/2;
+      camLat=(MAP_H1[0]+MAP_H1[1])/2;
+      zoom=1;
+      focusOn(companies[sel]);
+    }, 50);
+  });
+}
+
+function pick(i){
+  sel=i;
+  render();
+  if(ctx) focusOn(companies[i]);
+}
+
+function render(){
+  var c=companies[sel];
+
+  document.getElementById('pills').innerHTML=companies.map(function(co,i){
+    return '<button class="pill'+(i===sel?' on':'')+'" onclick="pick('+i+')">'
+      +co.flag+' '+co.country+'</button>';
+  }).join('');
+
+  var rows=
+    '<div class="row"><div class="rico">📍</div><div><div class="rlbl">Adresa</div><div class="rval">'+c.address+'</div></div></div>'+
+    '<div class="row"><div class="rico">✉️</div><div><div class="rlbl">Email</div><div class="rval"><a href="mailto:'+c.email+'">'+c.email+'</a></div></div></div>';
+  if(c.phone) rows+=
+    '<div class="row"><div class="rico">📞</div><div><div class="rlbl">Telefon</div><div class="rval"><a href="tel:'+c.phone.replace(/[\s()]/g,'')+'">'+c.phone+'</a></div></div></div>';
+  rows+=
+    '<div class="row"><div class="rico">🌐</div><div><div class="rlbl">Website</div><div class="rval"><a href="'+c.website+'" target="_blank">'+c.website+'</a></div></div></div>';
+  if(c.vat) rows+='<div class="row"><div class="rico">🏛️</div><div><div class="rlbl">P.IVA</div><div class="rval">'+c.vat+'</div></div></div>';
+  if(c.sdi) rows+='<div class="row"><div class="rico">📄</div><div><div class="rlbl">Codice SDI</div><div class="rval">'+c.sdi+'</div></div></div>';
+  if(c.socials){
+    var lnk='';
+    if(c.socials.linkedin) lnk+='<a href="'+c.socials.linkedin+'" target="_blank" class="soc">LinkedIn</a>';
+    if(c.socials.instagram) lnk+='<a href="'+c.socials.instagram+'" target="_blank" class="soc">Instagram</a>';
+    if(c.socials.facebook) lnk+='<a href="'+c.socials.facebook+'" target="_blank" class="soc">Facebook</a>';
+    rows+='<div class="row"><div class="rico">🔗</div><div><div class="rlbl">Social</div><div class="socs">'+lnk+'</div></div></div>';
+  }
+
+  document.getElementById('detail').innerHTML=
+    '<div class="cname">'+c.flag+' '+c.name+'</div>'+
+    '<div class="cloc">'+c.city+', '+c.country+'</div>'+rows;
+
+  document.getElementById('mhdr-txt').textContent='📍 '+c.city+', '+c.country;
+  document.getElementById('gmaps-link').href=
+    'https://www.google.com/maps/search/'+encodeURIComponent(c.address);
+
+  document.getElementById('minis').innerHTML=companies.map(function(co,i){
+    return '<div class="mini'+(i===sel?' on':'')+'" onclick="pick('+i+')">'
+      +'<div class="mname">'+co.flag+' '+co.name+'</div>'
+      +'<div class="mcity">'+co.city+', '+co.country+'</div>'
+      +'<div class="memail">'+co.email+'</div>'
+      +(co.phone?'<div class="mphone">📞 '+co.phone+'</div>':'')
+      +'</div>';
+  }).join('');
+}
+
+// Nëse ka sesion të vlefshëm, hap direkt
+if (sessValid()) { startSessionWatch(); show(false); }
+// Nëse është në lockout, trego countdown menjëherë
+else if (isLocked()) { startLockoutTimer(); showErr('⛔ Llogaria u bllokua. Pritu ' + lockRemaining() + 's.'); }
+</script>
+</body>
+</html>
